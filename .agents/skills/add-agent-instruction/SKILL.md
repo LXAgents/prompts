@@ -21,7 +21,15 @@ Change the prompts the LXAgents CLI loads without breaking a released CLI.
 ## Steps
 
 1. Pick the path `{folder}/{file-name}.md`: the folder is the CLI part from the prerequisite, the file name is lowercase kebab-case.
-2. Write the file as plain text for the model: no frontmatter, no HTML comments, no notes to maintainers. Everything in the file is sent as written.
+2. Start the file with frontmatter, then a blank line, then the instruction:
+   ```markdown
+   ---
+   name: {file-name}
+   description: {one line: where the CLI uses it}
+   version: 0.1.0
+   ---
+   ```
+   A new file starts at `0.1.0`. On every change, raise `version`: patch for wording, minor for new or changed rules, major when the meaning changes. Everything after the frontmatter is sent to the model as written: no HTML comments, no notes to maintainers.
 3. Use tool names exactly as the CLI defines them (`create_sub_agent`, `send_msg_to_master`, `task_close`). A misspelt tool name is an instruction the model cannot follow.
 4. Write no secret, token, personal detail or join token: the repository is public.
 5. An edit to an existing file needs nothing else: the CLI loads it at its next start.
@@ -32,6 +40,6 @@ Change the prompts the LXAgents CLI loads without breaking a released CLI.
 ## Verification
 
 - `git ls-files {folder}` lists the file at the path from step 1.
-- `head -c 3 {folder}/{file-name}.md` does not print `---`.
+- `head -n 5 {folder}/{file-name}.md` shows `---`, `name: {file-name}`, `description:`, `version:` and `---`.
 - The file is UTF-8 and under 64 KB, the CLI's size limit: `wc -c {folder}/{file-name}.md`.
 - After the merge, `curl -fsS https://raw.githubusercontent.com/LXAgents/prompts/master/{folder}/{file-name}.md` prints the new text (allow about 5 minutes for the cache).

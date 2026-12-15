@@ -4,7 +4,7 @@
 
 ## Repository Map
 
-- `{folder}/{file-name}.md` — one instruction per file, sent to the model as written (no frontmatter). Folders: `shared/` (master and slave), `master/`, `slave/`, `sub-agent/`.
+- `{folder}/{file-name}.md` — one instruction per file: frontmatter (`name`, `description`, `version`), then the text the CLI sends to the model as written. Folders: `shared/` (master and slave), `master/`, `slave/`, `sub-agent/`.
 - `README.md` — layout, how the CLI loads the files, variables, security.
 - `.agents/skills/` — this repository's procedures.
 
