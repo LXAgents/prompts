@@ -1,0 +1,13 @@
+# Secrets and local environment files
+.env
+.env.*
+
+# Untracked working plans
+/.agents/plans/
+
+# Editors and operating systems
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
