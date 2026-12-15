@@ -18,7 +18,24 @@ which part of the CLI uses it.
 | `sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
 | `sub-agent/no-forge.md` | `slave` | Appended to a sub-agent's task: it has no GitHub or GitLab keys |
 
-A file's whole content is sent to the model as written: no frontmatter, no comments.
+Each file starts with YAML frontmatter, then the instruction:
+
+```markdown
+---
+name: system
+description: Base rules every LXAgents CLI conversation starts with, in master and slave.
+version: 0.1.0
+---
+
+You are LXAgents, ...
+```
+
+- `name`: the file name without `.md`.
+- `description`: one line saying where the CLI uses the instruction.
+- `version`: the instruction's own version, `Major.Minor.Patch`, starting at `0.1.0`. Raise the
+  patch for wording, the minor for new or changed rules, the major when the meaning changes.
+
+The CLI removes the frontmatter and sends everything after it to the model as written.
 
 ## How the CLI loads them
 
