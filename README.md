@@ -6,17 +6,17 @@ instruction can change without a new CLI release.
 
 ## Layout
 
-Every instruction is one Markdown file at `prompts/{folder}/{file-name}.md`. The folder says
+Every instruction is one Markdown file at `{folder}/{file-name}.md`. The folder says
 which part of the CLI uses it.
 
 | File | Used by | Purpose |
 |---|---|---|
-| `prompts/shared/system.md` | `master` and `slave` | The base rules every conversation starts with |
-| `prompts/shared/compact.md` | `master` and `slave` | Asks the model to summarize a long conversation so it can continue |
-| `prompts/master/decide.md` | `master` | Sent when the user leaves a question unanswered for 10 minutes |
-| `prompts/slave/brain.md` | `slave` | Added for a slave brain: one task from one master |
-| `prompts/sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
-| `prompts/sub-agent/no-forge.md` | `slave` | Appended to a sub-agent's task: it has no GitHub or GitLab keys |
+| `shared/system.md` | `master` and `slave` | The base rules every conversation starts with |
+| `shared/compact.md` | `master` and `slave` | Asks the model to summarize a long conversation so it can continue |
+| `master/decide.md` | `master` | Sent when the user leaves a question unanswered for 10 minutes |
+| `slave/brain.md` | `slave` | Added for a slave brain: one task from one master |
+| `sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
+| `sub-agent/no-forge.md` | `slave` | Appended to a sub-agent's task: it has no GitHub or GitLab keys |
 
 A file's whole content is sent to the model as written: no frontmatter, no comments.
 
@@ -25,7 +25,7 @@ A file's whole content is sent to the model as written: no frontmatter, no comme
 At start, the CLI fetches each file it needs from
 
 ```
-https://raw.githubusercontent.com/LXAgents/prompts/{ref}/prompts/{folder}/{file-name}.md
+https://raw.githubusercontent.com/LXAgents/prompts/{ref}/{folder}/{file-name}.md
 ```
 
 and saves a copy in its data folder. If a fetch fails, it uses the saved copy; with no saved
