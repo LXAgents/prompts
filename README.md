@@ -13,7 +13,7 @@ which part of the CLI uses it.
 |---|---|---|
 | `shared/system.md` | `master` and `slave` | The base rules every conversation starts with |
 | `shared/compact.md` | `master` and `slave` | Asks the model to summarize a long conversation so it can continue |
-| `master/decide.md` | `master` | Sent when the user leaves a question unanswered for 10 minutes |
+| `master/decide.md` | `master` | Sent when the user leaves a question unanswered past the answer time limit (`LXAGENTS_ANSWER_SECONDS`, 10 minutes by default) |
 | `slave/brain.md` | `slave` | Added for a slave brain: one task from one master |
 | `sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
 | `sub-agent/no-forge.md` | `slave` | Appended to a sub-agent's task: it has no GitHub or GitLab keys |

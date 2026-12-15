@@ -1,6 +1,6 @@
 ---
 name: no-forge
-description: Appended to a sub-agent's task: it has no GitHub or GitLab tools or keys.
+description: Appended to a sub-agent's task to say it has no GitHub or GitLab tools or keys.
 version: 0.1.0
 ---
 
