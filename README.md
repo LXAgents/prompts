@@ -1,1 +1,58 @@
 # prompts
+
+The agent instructions (system prompts) of the [LXAgents CLI](https://gitlab.com/LXAgents/cli).
+The CLI's `master` and `slave` programs download these files when they start, so an
+instruction can change without a new CLI release.
+
+## Layout
+
+Every instruction is one Markdown file at `prompts/{folder}/{file-name}.md`. The folder says
+which part of the CLI uses it.
+
+| File | Used by | Purpose |
+|---|---|---|
+| `prompts/shared/system.md` | `master` and `slave` | The base rules every conversation starts with |
+| `prompts/shared/compact.md` | `master` and `slave` | Asks the model to summarize a long conversation so it can continue |
+| `prompts/master/decide.md` | `master` | Sent when the user leaves a question unanswered for 10 minutes |
+| `prompts/slave/brain.md` | `slave` | Added for a slave brain: one task from one master |
+| `prompts/sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
+| `prompts/sub-agent/no-forge.md` | `slave` | Appended to a sub-agent's task: it has no GitHub or GitLab keys |
+
+A file's whole content is sent to the model as written: no frontmatter, no comments.
+
+## How the CLI loads them
+
+At start, the CLI fetches each file it needs from
+
+```
+https://raw.githubusercontent.com/LXAgents/prompts/{ref}/prompts/{folder}/{file-name}.md
+```
+
+and saves a copy in its data folder. If a fetch fails, it uses the saved copy; with no saved
+copy, it uses the text built into the program. A failed fetch never stops the CLI.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `LXAGENTS_PROMPTS_REF` | `master` | Branch, tag or commit to load from |
+| `LXAGENTS_PROMPTS_URL` | `https://raw.githubusercontent.com/LXAgents/prompts` | Base URL, for a fork or a mirror |
+| `LXAGENTS_PROMPTS` | (unset) | `builtin` uses only the text built into the program |
+
+Raw GitHub content is cached for about 5 minutes, so a change reaches running agents within
+that time, at their next start.
+
+## Changing an instruction
+
+- Editing an existing file takes effect at the CLI's next start, with no release.
+- A new file is used only after the CLI is changed to load it.
+- Keep tool names exactly as the CLI defines them, for example `create_sub_agent`.
+
+## Security
+
+Whoever can push to this repository decides what every LXAgents agent is told to do.
+Protect `master` with required reviews and no force pushes, and pin
+`LXAGENTS_PROMPTS_REF` to a tag or commit on machines that must not follow `master`.
+Never put a secret, a token or a personal detail in a prompt: this repository is public.
+
+## License
+
+MIT, see [LICENSE](LICENSE).
