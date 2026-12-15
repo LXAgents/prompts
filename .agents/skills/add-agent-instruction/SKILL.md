@@ -1,6 +1,6 @@
 ---
 name: add-agent-instruction
-description: Add, change, move or remove an agent instruction under prompts/ in this repository, which the LXAgents CLI downloads at start. Use it only when AGENTS.md or the owner names it.
+description: Add, change, move or remove an agent instruction file in this repository, which the LXAgents CLI downloads at start. Use it only when AGENTS.md or the owner names it.
 metadata:
   tags: agents/skill area/prompts
   updated: "2026-12-16"
@@ -12,7 +12,7 @@ Change the prompts the LXAgents CLI loads without breaking a released CLI.
 
 ## When to Use
 
-- Before you add, edit, move or remove any file under `prompts/`.
+- Before you add, edit, move or remove any prompt file (`shared/`, `master/`, `slave/`, `sub-agent/`).
 
 ## Prerequisites
 
@@ -20,7 +20,7 @@ Change the prompts the LXAgents CLI loads without breaking a released CLI.
 
 ## Steps
 
-1. Pick the path `prompts/{folder}/{file-name}.md`: the folder is the CLI part from the prerequisite, the file name is lowercase kebab-case.
+1. Pick the path `{folder}/{file-name}.md`: the folder is the CLI part from the prerequisite, the file name is lowercase kebab-case.
 2. Write the file as plain text for the model: no frontmatter, no HTML comments, no notes to maintainers. Everything in the file is sent as written.
 3. Use tool names exactly as the CLI defines them (`create_sub_agent`, `send_msg_to_master`, `task_close`). A misspelt tool name is an instruction the model cannot follow.
 4. Write no secret, token, personal detail or join token: the repository is public.
@@ -31,7 +31,7 @@ Change the prompts the LXAgents CLI loads without breaking a released CLI.
 
 ## Verification
 
-- `git ls-files prompts` lists the file at the path from step 1.
-- `head -c 3 prompts/{folder}/{file-name}.md` does not print `---`.
-- The file is UTF-8 and under 64 KB, the CLI's size limit: `wc -c prompts/{folder}/{file-name}.md`.
-- After the merge, `curl -fsS https://raw.githubusercontent.com/LXAgents/prompts/master/prompts/{folder}/{file-name}.md` prints the new text (allow about 5 minutes for the cache).
+- `git ls-files {folder}` lists the file at the path from step 1.
+- `head -c 3 {folder}/{file-name}.md` does not print `---`.
+- The file is UTF-8 and under 64 KB, the CLI's size limit: `wc -c {folder}/{file-name}.md`.
+- After the merge, `curl -fsS https://raw.githubusercontent.com/LXAgents/prompts/master/{folder}/{file-name}.md` prints the new text (allow about 5 minutes for the cache).
