@@ -16,6 +16,7 @@ which part of the CLI uses it.
 | `shared/agentic.md` | `master` and `slave` | Added to each request in agentic mode (always on slaves): work alone, verify, audit and fix until done; answer with `DONE:` or `BLOCKED:` |
 | `shared/repositories.md` | `master` and `slave` | Added to the system prompt (not sub-agents): decide without asking when to delete a repository clone with `repo_remove`; unused clones go after 10 minutes |
 | `shared/continue.md` | `master` and `slave` | Sent in agentic mode when an answer is neither `DONE:` nor `BLOCKED:` |
+| `master/providers.md` | `master` | Added to the system prompt: register model providers the user gives in the chat with `provider_add`, use them with `model_use` or for slave tasks, remove them and remind the user to revoke the token |
 | `master/decide.md` | `master` | Sent when the user leaves a question unanswered past the answer time limit (`LXAGENTS_ANSWER_SECONDS`, 10 minutes by default) |
 | `slave/brain.md` | `slave` | Added for a slave brain: one task from one master |
 | `sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
