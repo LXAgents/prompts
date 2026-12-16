@@ -13,6 +13,8 @@ which part of the CLI uses it.
 |---|---|---|
 | `shared/system.md` | `master` and `slave` | The base rules every conversation starts with |
 | `shared/compact.md` | `master` and `slave` | Asks the model to summarize a long conversation so it can continue |
+| `shared/agentic.md` | `master` and `slave` | Added to each request in agentic mode (always on slaves): work alone, verify, audit and fix until done; answer with `DONE:` or `BLOCKED:` |
+| `shared/continue.md` | `master` and `slave` | Sent in agentic mode when an answer is neither `DONE:` nor `BLOCKED:` |
 | `master/decide.md` | `master` | Sent when the user leaves a question unanswered past the answer time limit (`LXAGENTS_ANSWER_SECONDS`, 10 minutes by default) |
 | `slave/brain.md` | `slave` | Added for a slave brain: one task from one master |
 | `sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
