@@ -19,7 +19,8 @@ which part of the CLI uses it.
 | `shared/continue.md` | `master` and `slave` | Sent in agentic mode when an answer is neither `DONE:` nor `BLOCKED:` |
 | `master/providers.md` | `master` | Added to the system prompt: register model providers the user gives in the chat with `provider_add`, use them with `model_use` or for slave tasks, remove them and remind the user to revoke the token |
 | `master/decide.md` | `master` | Sent when the user leaves a question unanswered past the answer time limit (`LXAGENTS_ANSWER_SECONDS`, 10 minutes by default) |
-| `slave/brain.md` | `slave` | Added for a slave brain: one task from one master |
+| `slave/one-brain.md` | `slave` (libs 0.3.0 and later) | Added for the one brain of a slave, which gets every prompt and remembers the earlier ones |
+| `slave/brain.md` | `slave` (before libs 0.3.0, CLI up to 0.9.0) | Added for a slave brain: one task from one master |
 | `sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
 | `sub-agent/no-forge.md` | `slave` | Appended to a sub-agent's task: it has no GitHub or GitLab keys |
 
