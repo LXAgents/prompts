@@ -14,7 +14,7 @@ which part of the CLI uses it.
 | `shared/system.md` | `master` and `slave` | The base rules every conversation starts with |
 | `shared/compact.md` | `master` and `slave` | Asks the model to summarize a long conversation so it can continue |
 | `shared/agentic.md` | `master` and `slave` | Added to each request in agentic mode (always on slaves): work alone, verify, audit and fix until done; answer with `DONE:` or `BLOCKED:` |
-| `shared/repositories.md` | `master` and `slave` | Added to the system prompt (not sub-agents): decide without asking when to delete a repository clone with `repo_remove`; unused clones go after 10 minutes |
+| `shared/repositories.md` | `master` and `slave` | Added to the system prompt (not sub-agents): decide without asking when to delete a repository clone with `repo_remove`; unused clones go after 10 minutes; on a delete request, ask whether the clone or the remote repository is meant; in agentic work rename a remote repository instead of deleting it |
 | `shared/self-update.md` | `master` and `slave` | Added to the system prompt (not sub-agents): report the version with `version_check` and update with `self_update` only when asked, using the GitLab token from the prompt; the program restarts by itself keeping its work; remind the user to revoke the token |
 | `shared/continue.md` | `master` and `slave` | Sent in agentic mode when an answer is neither `DONE:` nor `BLOCKED:` |
 | `master/providers.md` | `master` | Added to the system prompt: register model providers the user gives in the chat with `provider_add`, use them with `model_use` or for slave tasks, remove them and remind the user to revoke the token |

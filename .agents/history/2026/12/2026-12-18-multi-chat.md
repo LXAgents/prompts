@@ -24,3 +24,7 @@ Order across repositories: prompts, then `LXAgents/libs` (built-in copies), `LXA
 ### Task 1 — plan/multi-chat
 
 - This record and its line in the history index.
+
+### Task 2 — feat/repo-delete
+
+- `shared/repositories.md` 0.2.0: on a delete request the agent asks whether the workspace clone or the remote repository is meant. In agentic work it never deletes a remote repository; when it needs the name it renames the original and waits.
