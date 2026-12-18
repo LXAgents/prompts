@@ -14,10 +14,10 @@ Order across repositories: prompts, then `LXAgents/libs` (built-in copies), `LXA
 
 | # | Task | Branch | PR |
 |---|---|---|---|
-| 1 | The record | `plan/multi-chat` | |
-| 2 | Ask before deleting a repository; in agentic work rename, never delete | `feat/repo-delete` | |
-| 3 | Chat titles, provider keys from settings, one slave per repository | `feat/chat-title` | |
-| 4 | Release 0.1.0 | `release/0.1.0` | |
+| 1 | The record | `plan/multi-chat` | #11 |
+| 2 | Ask before deleting a repository; in agentic work rename, never delete | `feat/repo-delete` | #12 |
+| 3 | Chat titles, provider keys from settings, one slave per repository | `feat/chat-title` | #13 |
+| 4 | Release 0.1.0 | `release/0.1.0` | #14 |
 
 ## Tasks
 
@@ -38,4 +38,4 @@ Order across repositories: prompts, then `LXAgents/libs` (built-in copies), `LXA
 ### Task 4 — release/0.1.0
 
 - Changelog `wiki/logs/0/1/0/CHANGELOG.md`. The tag `v0.1.0` is made on the merged default branch.
-- The PR column is filled once the pull requests exist.
+-
