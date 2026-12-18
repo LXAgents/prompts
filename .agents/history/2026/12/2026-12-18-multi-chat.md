@@ -28,3 +28,9 @@ Order across repositories: prompts, then `LXAgents/libs` (built-in copies), `LXA
 ### Task 2 — feat/repo-delete
 
 - `shared/repositories.md` 0.2.0: on a delete request the agent asks whether the workspace clone or the remote repository is meant. In agentic work it never deletes a remote repository; when it needs the name it renames the original and waits.
+
+### Task 3 — feat/chat-title
+
+- `master/server.md` 0.2.0: title an untitled chat on its first prompt with `chat_title_set`, later only when asked; one repository per slave, cloned by the slave; multi-repository work in an organization chat; saved provider keys reach slaves by themselves.
+- `master/providers.md` 0.2.0: on the server, keys come from Settings; never ask for one in the chat.
+- `LXAgents/libs` carries the built-in copies and the `chat_title_set` tool name; the master offers the tool.
