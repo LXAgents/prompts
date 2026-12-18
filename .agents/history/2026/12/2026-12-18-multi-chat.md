@@ -34,3 +34,8 @@ Order across repositories: prompts, then `LXAgents/libs` (built-in copies), `LXA
 - `master/server.md` 0.2.0: title an untitled chat on its first prompt with `chat_title_set`, later only when asked; one repository per slave, cloned by the slave; multi-repository work in an organization chat; saved provider keys reach slaves by themselves.
 - `master/providers.md` 0.2.0: on the server, keys come from Settings; never ask for one in the chat.
 - `LXAgents/libs` carries the built-in copies and the `chat_title_set` tool name; the master offers the tool.
+
+### Task 4 — release/0.1.0
+
+- Changelog `wiki/logs/0/1/0/CHANGELOG.md`. The tag `v0.1.0` is made on the merged default branch.
+- The PR column is filled once the pull requests exist.
