@@ -19,8 +19,8 @@ which part of the CLI uses it.
 | `shared/continue.md` | `master` and `slave` | Sent in agentic mode when an answer is neither `DONE:` nor `BLOCKED:` |
 | `master/providers.md` | `master` | Added to the system prompt: register model providers the user gives in the chat with `provider_add`, use them with `model_use` or for slave tasks, remove them and remind the user to revoke the token; on the server, keys saved in Settings are used without asking |
 | `master/decide.md` | `master` | Sent when the user leaves a question unanswered past the answer time limit (`LXAGENTS_ANSWER_SECONDS`, 10 minutes by default) |
-| `master/server.md` | `master` server | Added to the system prompt: no local work, act as the signed-in person, send code work to that person's slaves (one repository per slave), stay in the chat's place and role, title a new chat on its first prompt with `chat_title_set` and later only when asked |
-| `slave/one-brain.md` | `slave` (libs 0.3.0 and later) | Added for the one brain of a slave, which gets every prompt and remembers the earlier ones |
+| `master/server.md` | `master` server | Added to the system prompt: no local work, act as the signed-in person, code work reaches each repository's one slave through that repository's chat (organization chats use `repo_chat_send`), answer slaves' questions about this repository, stay in the chat's place and role, title a new chat on its first prompt with `chat_title_set` and later only when asked |
+| `slave/one-brain.md` | `slave` (libs 0.3.0 and later) | Added for the one brain of a slave, which gets every prompt and remembers the earlier ones; it works in one repository and asks about others with `ask_repository` |
 | `slave/brain.md` | `slave` (before libs 0.3.0, CLI up to 0.9.0) | Added for a slave brain: one task from one master |
 | `sub-agent/sub-agent.md` | `slave` | Added for a sub-agent of a slave brain |
 | `sub-agent/no-forge.md` | `slave` | Appended to a sub-agent's task: it has no GitHub or GitLab keys |
