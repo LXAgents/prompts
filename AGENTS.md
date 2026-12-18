@@ -26,6 +26,7 @@ This rule comes from the owner and has no exceptions.
 - `{folder}/{file-name}.md` — one instruction per file: frontmatter (`name`, `description`, `version`), then the text the CLI sends to the model as written. Folders: `shared/` (master and slave), `master/`, `slave/`, `sub-agent/`.
 - `README.md` — layout, how the CLI loads the files, variables, security.
 - `.agents/skills/` — this repository's procedures.
+- `.agents/history/` — task records; index: [history-index](.agents/history/history-index.md).
 
 ## Skills
 
