@@ -14,9 +14,9 @@ Order across repositories: this repository first, then `LXAgents/libs` 0.6.0 (bu
 
 | # | Task | Branch | PR |
 |---|---|---|---|
-| 1 | The record | `plan/working-tasks` | |
-| 2 | Independent tool calls go together | `feat/tool-batches` | |
-| 3 | Release 0.3.0 | `release/0.3.0` | |
+| 1 | The record | `plan/working-tasks` | #18 |
+| 2 | Independent tool calls go together | `feat/tool-batches` | #19 |
+| 3 | Release 0.3.0 | `release/0.3.0` | #20 |
 
 ## Tasks
 
