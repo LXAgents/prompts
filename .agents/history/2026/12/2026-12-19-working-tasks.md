@@ -23,3 +23,8 @@ Order across repositories: this repository first, then `LXAgents/libs` 0.6.0 (bu
 ### Task 1 — plan/working-tasks
 
 - This record and its line in the history index.
+
+### Task 2 — feat/tool-batches
+
+- `shared/system.md` 0.3.0: independent tool calls go together in one reply, also several of the same tool.
+- `master/server.md` 0.4.0: an organization chat sends independent parts for several repositories in one reply; `LXAgents/master` 0.8.0 runs them at the same time.
